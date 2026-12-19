@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="60" viewBox="0 0 204 60" role="img" aria-label="Email: mrte6h@gmail.com">
+<title>Email: mrte6h@gmail.com</title>
+<style>text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@keyframes pulse{50%{opacity:.25}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}@keyframes a{0%,60%,100%{transform:translate(0,0)}30%{transform:translate(2px,-2px)}}.a{animation:a 2.8s infinite}</style>
+<rect x=".5" y=".5" width="203" height="59" rx="10" fill="#0D1117"/>
+<path d="M2 4h20v16H2zm2.4 2.4v.5L12 12.3l7.6-5.4v-.5zm0 3.4v7.8h15.2V9.8L12 15.2z" fill="#B2FF10" transform="translate(16 19) scale(0.9167000000000001)"/><text x="50" y="28" font-size="14" fill="#F0F6FC" font-weight="700">Email</text><text x="50" y="43.5" font-size="9.5" fill="#8B949E">mrte6h@gmail.com</text><g class="a"><rect x="166" y="21" width="4" height="4" rx="1" fill="#B2FF10"/><rect x="171" y="21" width="4" height="4" rx="1" fill="#B2FF10"/><rect x="176" y="21" width="4" height="4" rx="1" fill="#B2FF10"/><rect x="181" y="21" width="4" height="4" rx="1" fill="#B2FF10"/><rect x="181" y="26" width="4" height="4" rx="1" fill="#B2FF10"/><rect x="181" y="31" width="4" height="4" rx="1" fill="#B2FF10"/><rect x="181" y="36" width="4" height="4" rx="1" fill="#B2FF10"/><rect x="176" y="26" width="4" height="4" rx="1" fill="#73B91A"/><rect x="171" y="31" width="4" height="4" rx="1" fill="#73B91A"/><rect x="166" y="36" width="4" height="4" rx="1" fill="#73B91A"/></g>
+<rect x=".5" y=".5" width="203" height="59" rx="10" fill="none" stroke="#30363D"/>
+</svg>

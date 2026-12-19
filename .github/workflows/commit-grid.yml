@@ -1,0 +1,46 @@
+name: Refresh profile README
+
+on:
+  schedule:
+    - cron: '17 3 * * 1,3,5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Generate and validate without publishing
+        type: boolean
+        default: false
+
+concurrency:
+  group: profile-readme-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'mrte6h/mrte6h' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Fetch GitHub data and render the profile
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_GRAPHQL_TOKEN: ${{ secrets.PROFILE_GRAPHQL_TOKEN }}
+        run: node scripts/generate.mjs
+      - name: Validate generated files
+        run: python3 scripts/validate.py
+      - name: Publish changed files
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git add -- README.md data/github.json assets
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh GitHub profile README'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
