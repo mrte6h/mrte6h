@@ -15,18 +15,16 @@ I build web projects with React and Node.js and am deepening my work in backend 
 </p>
 
 <p align="center">
-<a href="https://github.com/mrte6h#contribution-activity"><img src="./assets/contributions.svg" width="840" alt="Contribution grid for mrte6h: 5 contributions in the last 12 months, current streak 0 days, longest streak 2 days" /></a>
+<a href="https://github.com/mrte6h#contribution-activity"><img src="./assets/contributions.svg" width="840" alt="Contribution grid for mrte6h: 7 contributions in the last 12 months, current streak 2 days, longest streak 2 days" /></a>
 </p>
 
-<p align="center"><sub>GitHub figures below are from the supplied artwork. The first live refresh replaces them with API data.</sub></p>
-
 <p align="center">
-<img src="./assets/stats.svg" width="415" alt="GitHub stats for mrte6h: Contribs 32, Commits 27, Repos 4, Stars 0, Followers 7" />
+<img src="./assets/stats.svg" width="415" alt="GitHub stats for mrte6h: Contribs 7, Commits 7, Repos 4, Stars 0, Followers 6, Following 6" />
 <img src="./assets/languages.svg" width="415" alt="Languages used by mrte6h: HTML 49%, CSS 47%, JavaScript 4%" />
 </p>
 
 <p align="center">
-<img src="./assets/activity.svg" width="840" alt="Repository activity for mrte6h: mrte6h 17 commits, last push Nov 23, 2026; chatgpt-landing 6 commits, last push Feb 23, 2025; neon_cards 2 commits, last push Dec 8, 2024; login_form1 2 commits, last push Nov 23, 2024" />
+<img src="./assets/activity.svg" width="840" alt="Repository activity for mrte6h: chatgpt-landing 6 branch commits, last push Feb 23, 2025; neon_cards 2 branch commits, last push Dec 8, 2024; login_form1 2 branch commits, last push Nov 23, 2024" />
 </p>
 
 <p align="center">
