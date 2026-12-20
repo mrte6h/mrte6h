@@ -13,7 +13,7 @@ const SNAPSHOT = join(ROOT, 'data', 'github.json');
 /* ───────────────────────── profile content (edit me) ───────────────────────── */
 const CONFIG = {
   username: 'mrte6h',
-  role: 'Full Stack Developer · MERN',
+  role: 'Software Support - Web Developer',
   tagline: 'Code. Learn. Build. Repeat.',
   about: [
     ['Building useful products, not just writing code.', 'now'],
@@ -36,7 +36,6 @@ const CONFIG = {
     { id: 'instagram', icon: 'instagram', label: 'Instagram', sub: '@mrte6h', url: 'https://instagram.com/mrte6h' },
     { id: 'email', icon: 'mail', label: 'Email', sub: 'mrte6h@gmail.com', url: 'mailto:mrte6h@gmail.com' },
   ],
-  name: 'saeid mohammadi',
   location: 'Iran, Tehran',
   originalProjects: ['chatgpt-landing', 'neon_cards', 'login_form1'],
 };
@@ -174,6 +173,11 @@ function hero(d) {
   const t1 = typed(gx, 44, `~/${name} $ whoami`, 13, C.mute, 0.2, 't1');
   const t2 = typed(gx, 258, CONFIG.tagline, 14, C.g4, 2.4, 't2');
 
+  const profileName = d.user.name?.trim();
+  const subtitle = `${profileName || d.user.login} · ${CONFIG.role}`;
+  const subtitleSize = 19;
+  const subtitleWidth = W - gx - 24;
+  const subtitleLength = [...subtitle].length * subtitleSize * 0.61;
   const loc = d.user.location ? d.user.location.split(',').map((s) => s.trim()).join(', ') : '';
   const css = `
 @keyframes lit{from{opacity:0}}
@@ -187,10 +191,11 @@ ${t2.css}`;
 ${t1.svg}
 <g transform="translate(${gx} ${gy}) scale(${n1(scale * 1000) / 1000})">${nameGrid}</g>
 ${legend(n1(gx + gw), n1(gy + rows * P * scale + 8))}
-<g class="meta">${text(gx, 232, d.user.name ? `${shorten(d.user.name, 21)} · ${CONFIG.role}` : CONFIG.role, { size: 19, weight: 700 })}</g>
+<g class="meta">${text(gx, 232, subtitle, { size: subtitleSize, weight: 700, len: subtitleLength > subtitleWidth ? subtitleWidth : undefined })}</g>
 ${t2.svg}
 <g class="meta">${icon(OCT.pin, gx, 271, 13, C.g3, 16)}${text(gx + 20, 282, `${loc ? `${esc(shorten(loc, 33))}<tspan dx="9" fill="${C.border}">/</tspan>` : ''}<tspan${loc ? ' dx="9"' : ''} fill="${C.g4}">github.com/${esc(d.user.login)}</tspan>`, { size: 12.5, fill: C.mute, raw: true })}</g>`;
-  return svg(W, H, `${d.user.login}, ${d.user.name || ''} — ${CONFIG.role}. ${CONFIG.tagline}`, css, body);
+  const label = [d.user.login, profileName].filter(Boolean).join(', ');
+  return svg(W, H, `${label} — ${CONFIG.role}. ${CONFIG.tagline}`, css, body);
 }
 
 /* ─────────────────────────────────── about ─────────────────────────────────── */
@@ -509,7 +514,7 @@ async function main() {
     graphToken: process.env.PROFILE_GRAPHQL_TOKEN,
   });
   const data = snapshot ? renderData(snapshot) : null;
-  const user = data?.user ?? { login: CONFIG.username, name: CONFIG.name, location: CONFIG.location };
+  const user = data?.user ?? { login: CONFIG.username, location: CONFIG.location };
   const files = {
     'hero.svg': hero({ user }), 'about.svg': about({ user }),
     'tech.svg': tech(), 'focus.svg': focus(), 'divider.svg': divider(),
