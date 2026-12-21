@@ -4,7 +4,7 @@
     "name": "saeid mohammadi",
     "location": "Iran , Tehran",
     "created_at": "2023-04-04T19:40:46Z",
-    "public_repos": 4,
+    "public_repos": 6,
     "followers": 6,
     "following": 6
   },
@@ -24,6 +24,22 @@
         "JavaScript": 1888
       },
       "commits": 6
+    },
+    {
+      "full_name": "mrte6h/coopertask",
+      "name": "coopertask",
+      "html_url": "https://github.com/mrte6h/coopertask",
+      "description": "task manager ",
+      "language": "Swift",
+      "fork": false,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-21T14:17:40Z",
+      "langs": {
+        "Python": 5495,
+        "Shell": 2732,
+        "Swift": 120631
+      },
+      "commits": 1
     },
     {
       "full_name": "mrte6h/login_form1",
@@ -66,9 +82,55 @@
         "JavaScript": 174
       },
       "commits": 2
+    },
+    {
+      "full_name": "mrte6h/windpilot",
+      "name": "windpilot",
+      "html_url": "https://github.com/mrte6h/windpilot",
+      "description": "wind scanner",
+      "language": "Swift",
+      "fork": false,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-21T14:27:25Z",
+      "langs": {
+        "Makefile": 478,
+        "Shell": 844,
+        "Swift": 67045
+      },
+      "commits": 1
     }
   ],
   "featured": [
+    {
+      "full_name": "mrte6h/windpilot",
+      "name": "windpilot",
+      "html_url": "https://github.com/mrte6h/windpilot",
+      "description": "wind scanner",
+      "language": "Swift",
+      "fork": false,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-21T14:27:25Z",
+      "langs": {
+        "Makefile": 478,
+        "Shell": 844,
+        "Swift": 67045
+      }
+    },
+    {
+      "full_name": "mrte6h/coopertask",
+      "name": "coopertask",
+      "html_url": "https://github.com/mrte6h/coopertask",
+      "description": "task manager ",
+      "language": "Swift",
+      "fork": false,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-21T14:17:40Z",
+      "langs": {
+        "Python": 5495,
+        "Shell": 2732,
+        "Swift": 120631
+      }
+    },
     {
       "full_name": "mrte6h/chatgpt-landing",
       "name": "chatgpt-landing",
@@ -1391,7 +1453,7 @@
       {
         "date": "2026-09-01",
         "count": 2,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-09-02",
@@ -1806,7 +1868,7 @@
       {
         "date": "2026-11-23",
         "count": 3,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-11-24",
@@ -1936,20 +1998,20 @@
       {
         "date": "2026-12-19",
         "count": 1,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-12-20",
         "count": 1,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-12-21",
-        "count": 0,
-        "level": 0
+        "count": 4,
+        "level": 4
       }
     ],
-    "commitContributions": 7,
+    "commitContributions": 9,
     "years": [
       [
         "2023",
@@ -1965,7 +2027,7 @@
       ],
       [
         "2026",
-        7
+        11
       ]
     ]
   }
