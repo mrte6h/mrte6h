@@ -15,7 +15,7 @@ I build web projects with React and Node.js and am deepening my work in backend 
 </p>
 
 <p align="center">
-<a href="https://github.com/mrte6h#contribution-activity"><img src="./assets/contributions.svg" width="840" alt="Contribution grid for mrte6h: 11 contributions in the last 12 months, current streak 3 days, longest streak 3 days" /></a>
+<a href="https://github.com/mrte6h#contribution-activity"><img src="./assets/contributions.svg" width="840" alt="Contribution grid for mrte6h: 11 contributions in the last 12 months, current streak 0 days, longest streak 3 days" /></a>
 </p>
 
 <p align="center">
