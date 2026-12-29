@@ -15,11 +15,11 @@ I build web projects with React and Node.js and am deepening my work in backend 
 </p>
 
 <p align="center">
-<a href="https://github.com/mrte6h#contribution-activity"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/contributions.svg" /><img src="./assets/contributions.svg" width="840" alt="Contribution grid for mrte6h: 11 contributions in the last 12 months, current streak 0 days, longest streak 3 days" /></picture></a>
+<a href="https://github.com/mrte6h#contribution-activity"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/contributions.svg" /><img src="./assets/contributions.svg" width="840" alt="Contribution grid for mrte6h: 13 contributions in the last 12 months, current streak 1 days, longest streak 3 days" /></picture></a>
 </p>
 
 <p align="center">
-<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/stats.svg" /><img src="./assets/stats.svg" width="415" alt="GitHub stats for mrte6h: Contribs 11, Commits 9, Repos 6, Stars 0, Followers 6, Following 6" /></picture>
+<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/stats.svg" /><img src="./assets/stats.svg" width="415" alt="GitHub stats for mrte6h: Contribs 13, Commits 11, Repos 6, Stars 0, Followers 6, Following 6" /></picture>
 <picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/languages.svg" /><img src="./assets/languages.svg" width="415" alt="Languages used by mrte6h: Swift 75%, HTML 10%, CSS 10%, Python 2%, Other 3%" /></picture>
 </p>
 
