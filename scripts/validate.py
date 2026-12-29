@@ -16,12 +16,15 @@ class ReadmeAssets(HTMLParser):
     def __init__(self):
         super().__init__()
         self.images = []
+        self.mobile_sources = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == "img":
             self.images.append(values["src"])
             assert "alt" in values, f"Missing alt attribute: {values['src']}"
+        if tag == "source":
+            self.mobile_sources.append(values["srcset"])
         if tag == "a":
             link = urlsplit(values["href"])
             assert link.scheme == "mailto" or (link.scheme == "https" and link.hostname), values["href"]
@@ -44,7 +47,10 @@ def main():
         assert root.tag == f"{SVG}svg" and root.find(f"{SVG}title") is not None, path
         assert root.get("viewBox"), path
         style = root.findtext(f"{SVG}style", "")
-        assert "prefers-reduced-motion" in style, path
+        if path.is_relative_to(ROOT / "assets/mobile") and path.name != "hero.svg":
+            assert "animation:" not in style and "@keyframes" not in style, path
+        else:
+            assert "prefers-reduced-motion" in style, path
         assert not re.search(r"@import|url\(\s*[^#]", style), path
         for node in root.iter():
             assert node.tag not in (f"{SVG}script", f"{SVG}foreignObject"), path
@@ -56,7 +62,8 @@ def main():
     parser = ReadmeAssets()
     parser.feed((ROOT / "README.md").read_text(encoding="utf-8"))
     assert parser.images and parser.images[0] == "./assets/hero.svg"
-    for src in parser.images:
+    assert parser.mobile_sources == [src.replace("./assets/", "./assets/mobile/", 1) for src in parser.images]
+    for src in parser.images + parser.mobile_sources:
         assert src.startswith("./assets/") and (ROOT / src).resolve() in assets, src
     print(f"Validated JSON, {len(assets)} SVGs and {len(parser.images)} README image references.")
 

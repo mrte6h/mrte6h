@@ -64,7 +64,8 @@ const sq = (cells, s, color, extra = '') => cells.length
   ? `<path d="${sqPath(cells, s)}" fill="${color}" stroke="${color}" stroke-width="4" stroke-linejoin="round"${extra}/>` : '';
 const text = (x, y, str, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 12}" fill="${o.fill || C.text}"${o.weight ? ` font-weight="${o.weight}"` : ''}${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.len ? ` textLength="${o.len}" lengthAdjust="spacingAndGlyphs"` : ''}${o.attr || ''}>${o.raw ? str : esc(str)}</text>`;
 
-const BASE_CSS = `text{font-family:${FONT}}
+const TEXT_CSS = `text{font-family:${FONT}}`;
+const BASE_CSS = `${TEXT_CSS}
 @keyframes fade{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @keyframes pulse{50%{opacity:.25}}
@@ -131,6 +132,12 @@ const GLYPH = {
 };
 
 /* ─────────────────────────────────── hero ──────────────────────────────────── */
+const HERO_LOAD_CSS = `
+@media (prefers-reduced-motion:no-preference){
+  @keyframes hero-load{0%{stroke-dashoffset:1;opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+  .hero-load{animation:hero-load .8s ease-out}
+}`;
+
 function hero(d) {
   const W = 840, H = 300, name = CONFIG.username.toLowerCase();
   const av = JSON.parse(readFileSync(join(HERE, 'avatar.json'), 'utf8'));
@@ -186,8 +193,9 @@ function hero(d) {
 .px{animation:lit .35s both,shim 5.4s infinite}
 .meta{animation:fade .8s 1.4s both}
 ${t1.css}
-${t2.css}`;
+${t2.css}${HERO_LOAD_CSS}`;
   const body = `${avatar}
+<path class="hero-load" aria-hidden="true" d="M30 282h216" fill="none" stroke="${C.g4}" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" opacity="0"/>
 ${t1.svg}
 <g transform="translate(${gx} ${gy}) scale(${n1(scale * 1000) / 1000})">${nameGrid}</g>
 ${legend(n1(gx + gw), n1(gy + rows * P * scale + 8))}
@@ -451,7 +459,8 @@ function link(l) {
 /* ──────────────────────────────── README ────────────────────────────────── */
 function image(name, alt, width, href) {
   const img = `<img src="./assets/${name}" width="${width}" alt="${esc(alt)}" />`;
-  return href ? `<a href="${esc(href)}">${img}</a>` : img;
+  const picture = `<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/${name}" />${img}</picture>`;
+  return href ? `<a href="${esc(href)}">${picture}</a>` : picture;
 }
 
 const centered = (...lines) => `<p align="center">\n${lines.filter(Boolean).join('\n')}\n</p>`;
@@ -536,7 +545,14 @@ async function main() {
     }
   }
   const markdown = readme(data, user, files);
-  for (const [name, body] of Object.entries(files)) writeChanged(join(OUT, name), body);
+  for (const [name, body] of Object.entries(files)) {
+    writeChanged(join(OUT, name), body);
+    // The SVG geometry already represents the finished frame, including in the supplied artwork.
+    const css = name === 'hero.svg' ? TEXT_CSS + HERO_LOAD_CSS : TEXT_CSS;
+    const mobile = body.replace(/<style>[\s\S]*?<\/style>/, () => `<style>${css}</style>`)
+      .replace(/ style="animation-delay:[-\d.,s ]+"/g, '');
+    writeChanged(join(OUT, 'mobile', name), mobile);
+  }
   writeChanged(join(ROOT, 'README.md'), markdown);
   if (snapshot && !offline) {
     writeChanged(SNAPSHOT, JSON.stringify(snapshot, null, 2) + '\n');
