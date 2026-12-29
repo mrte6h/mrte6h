@@ -2,6 +2,7 @@
 """Validate the generated profile and its packaged dependencies."""
 import json
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -40,6 +41,10 @@ def main():
         assert data["user"]["login"].lower() == "mrte6h"
         for key in ("public_repos", "followers", "following"):
             assert type(data["user"][key]) is int and data["user"][key] >= 0, key
+        # Both image variants and their README references must reflect the same snapshot.
+        result = subprocess.run(["node", "scripts/generate.mjs", "--check"], cwd=ROOT)
+        if result.returncode:
+            raise SystemExit(result.returncode)
 
     assets = set()
     for path in (ROOT / "assets").rglob("*.svg"):
@@ -47,7 +52,7 @@ def main():
         assert root.tag == f"{SVG}svg" and root.find(f"{SVG}title") is not None, path
         assert root.get("viewBox"), path
         style = root.findtext(f"{SVG}style", "")
-        if path.is_relative_to(ROOT / "assets/mobile") and path.name != "hero.svg":
+        if path.is_relative_to(ROOT / "assets/mobile") and path != ROOT / "assets/mobile/hero.svg":
             assert "animation:" not in style and "@keyframes" not in style, path
         else:
             assert "prefers-reduced-motion" in style, path

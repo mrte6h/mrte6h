@@ -15,18 +15,16 @@ I build web projects with React and Node.js and am deepening my work in backend 
 </p>
 
 <p align="center">
-<a href="https://github.com/mrte6h#contribution-activity"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/contributions.svg" /><img src="./assets/contributions.svg" width="840" alt="Contribution grid for mrte6h: 5 contributions in the last 12 months, current streak 0 days, longest streak 2 days" /></picture></a>
-</p>
-
-<p align="center"><sub>GitHub figures below are from the supplied artwork. The first live refresh replaces them with API data.</sub></p>
-
-<p align="center">
-<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/stats.svg" /><img src="./assets/stats.svg" width="415" alt="GitHub stats for mrte6h: Contribs 32, Commits 27, Repos 4, Stars 0, Followers 7" /></picture>
-<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/languages.svg" /><img src="./assets/languages.svg" width="415" alt="Languages used by mrte6h: HTML 49%, CSS 47%, JavaScript 4%" /></picture>
+<a href="https://github.com/mrte6h#contribution-activity"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/contributions.svg" /><img src="./assets/contributions.svg" width="840" alt="Contribution grid for mrte6h: 11 contributions in the last 12 months, current streak 0 days, longest streak 3 days" /></picture></a>
 </p>
 
 <p align="center">
-<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/activity.svg" /><img src="./assets/activity.svg" width="840" alt="Repository activity for mrte6h: mrte6h 17 commits, last push Nov 23, 2026; chatgpt-landing 6 commits, last push Feb 23, 2025; neon_cards 2 commits, last push Dec 8, 2024; login_form1 2 commits, last push Nov 23, 2024" /></picture>
+<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/stats.svg" /><img src="./assets/stats.svg" width="415" alt="GitHub stats for mrte6h: Contribs 11, Commits 9, Repos 6, Stars 0, Followers 6, Following 6" /></picture>
+<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/languages.svg" /><img src="./assets/languages.svg" width="415" alt="Languages used by mrte6h: Swift 75%, HTML 10%, CSS 10%, Python 2%, Other 3%" /></picture>
+</p>
+
+<p align="center">
+<picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/activity.svg" /><img src="./assets/activity.svg" width="840" alt="Repository activity for mrte6h: windpilot 1 branch commits, last push Dec 21, 2026; coopertask 1 branch commits, last push Dec 21, 2026; chatgpt-landing 6 branch commits, last push Feb 23, 2025; neon_cards 2 branch commits, last push Dec 8, 2024; login_form1 2 branch commits, last push Nov 23, 2024" /></picture>
 </p>
 
 <p align="center">
@@ -40,6 +38,8 @@ I build web projects with React and Node.js and am deepening my work in backend 
 ## Featured projects
 
 <p align="center">
+<a href="https://github.com/mrte6h/windpilot"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/project-windpilot.svg" /><img src="./assets/project-windpilot.svg" width="272" alt="windpilot — wind scanner. Swift, Shell, Makefile. 0 stars." /></picture></a>
+<a href="https://github.com/mrte6h/coopertask"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/project-coopertask.svg" /><img src="./assets/project-coopertask.svg" width="272" alt="coopertask — task manager . Swift, Python, Shell. 0 stars." /></picture></a>
 <a href="https://github.com/mrte6h/chatgpt-landing"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/project-chatgpt-landing.svg" /><img src="./assets/project-chatgpt-landing.svg" width="272" alt="chatgpt-landing — chatgpt-landing. CSS, HTML, JavaScript. 0 stars." /></picture></a>
 <a href="https://github.com/mrte6h/neon_cards"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/project-neon_cards.svg" /><img src="./assets/project-neon_cards.svg" width="272" alt="neon_cards — neon cards (HTML, CSS, JS). HTML, CSS, JavaScript. 0 stars." /></picture></a>
 <a href="https://github.com/mrte6h/login_form1"><picture><source media="(max-width: 767px), (max-width: 959px) and (pointer: coarse)" srcset="./assets/mobile/project-login_form1.svg" /><img src="./assets/project-login_form1.svg" width="272" alt="login_form1 — neon login form (HTML, CSS, JS). CSS, HTML, JavaScript. 0 stars." /></picture></a>

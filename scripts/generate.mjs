@@ -503,8 +503,9 @@ function readme(data, user, files) {
   ].filter(Boolean).join('\n\n') + '\n';
 }
 
-function writeChanged(path, content) {
+function writeChanged(path, content, checkOnly = false) {
   if (existsSync(path) && readFileSync(path, 'utf8') === content) return;
+  if (checkOnly) throw new Error(`${path.slice(ROOT.length + 1)} is missing or stale. Run node scripts/generate.mjs --offline.`);
   mkdirSync(dirname(path), { recursive: true });
   const temp = `${path}.${process.pid}.tmp`;
   writeFileSync(temp, content);
@@ -514,8 +515,11 @@ function writeChanged(path, content) {
 
 async function main() {
   const args = process.argv.slice(2);
-  if (args.some((arg) => arg !== '--offline') || args.length > 1) throw new Error('Usage: node scripts/generate.mjs [--offline]');
-  const offline = args.includes('--offline');
+  if (args.length > 1 || args.some((arg) => !['--offline', '--check'].includes(arg))) {
+    throw new Error('Usage: node scripts/generate.mjs [--offline | --check]');
+  }
+  const checkOnly = args.includes('--check');
+  const offline = checkOnly || args.includes('--offline');
   const previous = existsSync(SNAPSHOT) ? JSON.parse(readFileSync(SNAPSHOT, 'utf8')) : null;
   if (previous && previous.user?.login?.toLowerCase() !== CONFIG.username) throw new Error('Snapshot account does not match the profile');
   const snapshot = offline ? previous : await fetchProfile(CONFIG.username, previous, {
@@ -546,14 +550,14 @@ async function main() {
   }
   const markdown = readme(data, user, files);
   for (const [name, body] of Object.entries(files)) {
-    writeChanged(join(OUT, name), body);
+    writeChanged(join(OUT, name), body, checkOnly);
     // The SVG geometry already represents the finished frame, including in the supplied artwork.
     const css = name === 'hero.svg' ? TEXT_CSS + HERO_LOAD_CSS : TEXT_CSS;
     const mobile = body.replace(/<style>[\s\S]*?<\/style>/, () => `<style>${css}</style>`)
       .replace(/ style="animation-delay:[-\d.,s ]+"/g, '');
-    writeChanged(join(OUT, 'mobile', name), mobile);
+    writeChanged(join(OUT, 'mobile', name), mobile, checkOnly);
   }
-  writeChanged(join(ROOT, 'README.md'), markdown);
+  writeChanged(join(ROOT, 'README.md'), markdown, checkOnly);
   if (snapshot && !offline) {
     writeChanged(SNAPSHOT, JSON.stringify(snapshot, null, 2) + '\n');
   }
